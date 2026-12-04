@@ -1,0 +1,12 @@
+[MAIN]
+ignore=.venv,_superseded,asr_resubmit,idea,idea_backup_ieee_20260909,zenodo
+init-hook='import sys; sys.path.insert(0, ".")'
+
+[MESSAGES CONTROL]
+# Research code: style/refactor checks are noise. CI gates on errors only.
+disable=C,R,W
+
+[TYPECHECK]
+# Optional / dev-only dependencies, not installed in CI.
+ignored-modules=cv2,vispy,OpenGL,PIL,matplotlib.cm
+generated-members=cv2.*

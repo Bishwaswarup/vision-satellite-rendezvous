@@ -6,6 +6,7 @@ how well does the SLSQP solver converge, and does Experiment E's result
 
     .venv/bin/python reproduce/check_mpc_solver.py          # ~1-2 min
 """
+import functools
 import pathlib
 import sys
 import time
@@ -74,7 +75,7 @@ for name, solver, patch in (('SLSQP (original)', 'slsqp', False),
     m = make_mpc(N=20, u_max=0.1, cone_half_angle=None, **KW)
     m.qp_solver = solver
     if patch:
-        m._solve_qp = accurate_qp.__get__(m)
+        m._solve_qp = functools.partial(accurate_qp, m)
     t0 = time.perf_counter()
     s = m.simulate(X0, n_steps=200)
     dt = time.perf_counter() - t0
